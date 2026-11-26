@@ -1,0 +1,721 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    width: 100%;
+    min-height: 100vh;
+    background: #06152b;
+    color: aliceblue;
+    font-family: Arial, sans-serif;
+    overflow-x: hidden;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+button {
+    cursor: pointer;
+    font-family: inherit;
+}
+
+/* =====================================
+   ANIMATIONS
+===================================== */
+
+@keyframes fadeUP {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-60px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes fadeRight {
+    from {
+        opacity: 0;
+        transform: translateX(60px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes glow {
+    0%, 100% {
+        box-shadow: 0 0 5px #12c8f4;
+    }
+
+    50% {
+        box-shadow: 0 0 25px #12c8f4;
+    }
+}
+
+@keyframes floating {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-12px);
+    }
+}
+
+@keyframes zoomIn {
+    from {
+        opacity: 0;
+        transform: scale(0.7);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+   /* NAVBAR */
+
+.container {
+    margin: 8px 10%;
+}
+
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 0;
+    animation: fadeUP 1s ease;
+}
+
+.name h1 {
+    color: #12c8f4;
+    letter-spacing: 0.3rem;
+    text-shadow: 0 0 15px #12c8f4;
+}
+
+.nav {
+    background: #08101e;
+    padding: 12px 40px;
+    border-radius: 30px;
+    border: 1px solid #12c8f4;
+}
+
+.nav a {
+    text-decoration: none;
+    color: white;
+    padding: 10px;
+    transition: 0.4s;
+}
+
+.nav a:hover {
+    color: #12c8f4;
+    text-shadow: 0 0 15px #12c8f4;
+}
+
+/* home */
+
+#Home {
+    width: 100%;
+    min-height: 550px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 50px;
+}
+
+.text {
+    flex: 1;
+    animation: fadeLeft 1.2s ease;
+}
+
+.text h1 {
+    font-size: 40px;
+    margin-bottom: 10px;
+}
+
+span {
+    color: #12c8f4;
+    text-shadow: 0 0 15px #12c8f4;
+}
+
+#me {
+    color: #12c8f4;
+    font-size: 22px;
+    padding: 10px 0;
+    text-shadow: 0 0 15px #12c8f4;
+}
+
+#my {
+    line-height: 1.7;
+    margin-top: 10px;
+}
+
+.picture {
+    animation: fadeRight 1.5s ease;
+}
+
+.picture img {
+    width: 300px;
+    height: 300px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 4px solid #12c8f4;
+    box-shadow: 0 0 20px #12c8f4;
+    animation: floating 4s ease-in-out infinite;
+    transition: 0.5s;
+}
+
+.picture img:hover {
+    transform: scale(1.08);
+    box-shadow: 0 0 35px #12c8f4;
+}
+
+
+.social-icons {
+    margin-top: 20px;
+}
+
+.social-icons i {
+    color: #12c8f4;
+    border: 2px solid #12c8f4;
+    padding: 9px;
+    margin: 5px;
+    border-radius: 50%;
+    font-size: 18px;
+    transition: 0.4s;
+}
+
+.social-icons a:hover i {
+    color: white;
+    background: #12c8f4;
+    transform: translateY(-8px) rotate(360deg);
+    box-shadow: 0 0 20px #12c8f4;
+}
+
+
+button {
+    padding: 12px 30px;
+    margin-top: 20px;
+    background: #12c8f4;
+    color: #06152b;
+    border: 2px solid #12c8f4;
+    border-radius: 30px;
+    font-weight: bold;
+    transition: all 0.4s ease;
+    box-shadow: 0 0 10px #12c8f4;
+}
+
+button:hover {
+    color: white;
+    background: transparent;
+    transform: translateY(-5px) scale(1.05);
+    box-shadow:
+        0 0 10px #12c8f4,
+        0 0 25px #12c8f4,
+        0 0 45px #12c8f4;
+}
+
+button:active {
+    transform: scale(0.95);
+}
+
+#about {
+    margin: 50px 10%;
+}
+
+#about h1 {
+    text-align: center;
+    margin: 50px 0;
+    color: #12c8f4;
+    letter-spacing: 0.3rem;
+    text-shadow: 0 0 15px #12c8f4;
+    animation: fadeUP 1s ease;
+}
+
+.about {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 60px;
+}
+
+.lope img {
+    width: 320px;
+    height: 330px;
+    object-fit: cover;
+    border: 2px solid #12c8f4;
+    border-radius: 15px;
+    box-shadow: 0 0 20px #12c8f4;
+    transition: 0.5s;
+    animation: fadeLeft 1.5s ease;
+}
+
+.lope img:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 35px #12c8f4;
+}
+
+.devo {
+    flex: 1;
+    max-width: 550px;
+    background: #08101e;
+    padding: 25px;
+    border-radius: 20px;
+    border: 1px solid #12c8f4;
+    animation: fadeRight 1.5s ease;
+}
+
+.text-person h2 {
+    color: #12c8f4;
+    letter-spacing: 2px;
+}
+
+.text-person p {
+    line-height: 1.7;
+    margin: 12px 0 20px;
+}
+
+/* =====================================
+   SKILLS
+===================================== */
+
+.kills-icon {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.bana,
+.come {
+    display: flex;
+    gap: 15px;
+}
+
+.one,
+.two,
+.three,
+.four {
+    flex: 1;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    color: #12c8f4;
+    background: #0b1323;
+    padding: 12px;
+    border-radius: 8px;
+    transition: 0.4s;
+}
+
+.one:hover,
+.two:hover,
+.three:hover,
+.four:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 0 15px #12c8f4;
+}
+
+.one i,
+.two i,
+.three i,
+.four i {
+    color: #12c8f4;
+}
+
+.php {
+    text-align: center;
+}
+
+   /* PROJECT SECTION */
+
+#project h1 {
+    text-align: center;
+    margin: 80px 0 30px;
+    color: #12c8f4;
+    letter-spacing: 0.3rem;
+    text-shadow: 0 0 15px #12c8f4;
+}
+
+.project {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    margin: 50px 10%;
+}
+
+.content1,
+.content2,
+.content3 {
+    background: #09111c;
+    border: 1px solid #12c8f4;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 0 10px #12c8f4;
+    transition: all 0.5s ease;
+    animation: zoomIn 1s ease;
+}
+
+.content1:hover,
+.content2:hover,
+.content3:hover {
+    transform: translateY(-12px);
+    box-shadow: 0 0 30px #12c8f4;
+}
+
+.base img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+    transition: 0.5s;
+}
+
+.base img:hover {
+    transform: scale(1.06);
+}
+
+.project h3 {
+    padding: 12px 15px;
+    color: #12c8f4;
+}
+
+.project p {
+    padding: 8px 15px;
+    line-height: 1.5;
+}
+
+.mango {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 5px;
+    color: #12c8f4;
+}
+
+#m {
+    background: #12c8f4;
+    color: white;
+    border-radius: 8px;
+    transition: 0.4s;
+}
+
+#m:hover {
+    background: #06152b;
+    box-shadow: 0 0 15px #12c8f4;
+}
+
+
+.contact {
+    padding: 70px 20px;
+    text-align: center;
+}
+
+.contact h1 {
+    font-size: 35px;
+    color: #12c8f4;
+    text-shadow: 0 0 15px #12c8f4;
+}
+
+.contact > p {
+    margin-top: 15px;
+}
+
+.contact form {
+    max-width: 500px;
+    margin: 30px auto;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    background: #09111c;
+    padding: 25px;
+    border-radius: 15px;
+    border: 1px solid #12c8f4;
+    box-shadow: 0 0 15px #12c8f4;
+    animation: fadeUP 1s ease;
+}
+
+.contact input,
+.contact textarea {
+    width: 100%;
+    padding: 15px;
+    background: #06152b;
+    color: white;
+    border: 1px solid #12c8f4;
+    border-radius: 8px;
+    font-size: 15px;
+    outline: none;
+    transition: 0.4s;
+}
+
+.contact input:focus,
+.contact textarea:focus {
+    box-shadow: 0 0 15px #12c8f4;
+    border-color: white;
+}
+
+.contact textarea {
+    resize: vertical;
+}
+
+.contact button {
+    width: 100%;
+    font-size: 16px;
+}
+
+   /* MOBILE RESPONSIVE 576px */
+
+@media screen and (max-width: 576px) {
+
+    body {
+        width: 100%;
+        overflow-x: hidden;
+    }
+
+    .container {
+        margin: 0 15px;
+    }
+
+    /* NAVBAR */
+
+    .header {
+        flex-direction: column;
+        gap: 18px;
+        padding: 20px 0;
+    }
+
+    .name h1 {
+        font-size: 25px;
+    }
+
+    .nav {
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 3px;
+        padding: 12px 5px;
+    }
+
+    .nav a {
+        font-size: 13px;
+        padding: 7px;
+    }
+
+    /* HOME */
+
+    #Home {
+        flex-direction: column-reverse;
+        min-height: auto;
+        gap: 20px;
+        text-align: center;
+        padding: 35px 0;
+    }
+
+    .text {
+        width: 100%;
+    }
+
+    .text h1 {
+        font-size: 30px;
+    }
+
+    #me {
+        font-size: 19px;
+    }
+
+    #my {
+        font-size: 14px;
+        line-height: 1.7;
+    }
+
+    .picture img {
+        width: 210px;
+        height: 210px;
+    }
+
+    .social-icons i {
+        font-size: 17px;
+        padding: 8px;
+    }
+
+    /* ABOUT */
+
+    #about {
+        margin: 30px 15px;
+    }
+
+    #about h1 {
+        margin: 40px 0;
+        font-size: 28px;
+    }
+
+    .about {
+        flex-direction: column;
+        gap: 25px;
+    }
+
+    .lope img {
+        width: 230px;
+        height: 230px;
+    }
+
+    .devo {
+        width: 100%;
+        padding: 18px;
+    }
+
+    .text-person h2 {
+        font-size: 19px;
+    }
+
+    .text-person p {
+        font-size: 14px;
+    }
+
+    .bana,
+    .come {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .one,
+    .two,
+    .three,
+    .four {
+        width: 100%;
+    }
+
+    /* PROJECTS */
+
+    #project h1 {
+        margin-top: 50px;
+        font-size: 28px;
+    }
+
+    .project {
+        grid-template-columns: 1fr;
+        margin: 30px 15px;
+        gap: 30px;
+    }
+
+    .content1,
+    .content2,
+    .content3 {
+        width: 100%;
+        max-width: 380px;
+        margin: auto;
+    }
+
+    .base img {
+        height: 200px;
+    }
+
+    /* CONTACT */
+
+    .contact {
+        padding: 45px 15px;
+    }
+
+    .contact h1 {
+        font-size: 28px;
+    }
+
+    .contact form {
+        width: 100%;
+        padding: 18px;
+    }
+
+    .contact input,
+    .contact textarea {
+        font-size: 14px;
+        padding: 12px;
+    }
+
+    .contact button {
+        width: 100%;
+    }
+}
+
+   /* TABLET RESPONSIVE */
+
+@media screen and (min-width: 577px)
+and (max-width: 900px) {
+
+    .container {
+        margin: 0 5%;
+    }
+
+    #Home {
+        gap: 30px;
+    }
+
+    .picture img {
+        width: 230px;
+        height: 230px;
+    }
+
+    .about {
+        gap: 25px;
+    }
+
+    .lope img {
+        width: 250px;
+        height: 280px;
+    }
+
+    .devo {
+        padding: 18px;
+    }
+
+    .project {
+        grid-template-columns: repeat(2, 1fr);
+        margin: 40px 5%;
+    }
+
+    .content1,
+    .content2,
+    .content3 {
+        width: 100%;
+    }
+}
+
+
+   REDUCED MOTION ACCESSIBILITY
+
+/* @media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+} */
